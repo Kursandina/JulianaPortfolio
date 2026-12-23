@@ -1,0 +1,2 @@
+Alternativa sin Cloudinary: copia aquí videos .mp4 (ideal menos de 15 MB cada uno),
+súbelos al repositorio y en /admin escribe la ruta, por ejemplo: /videos/reel-1.mp4

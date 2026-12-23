@@ -6,6 +6,7 @@ export const Navbar: React.FC = () => {
   const { data, setIsContactModalOpen } = usePortfolio()
   const { profile, settings } = data
   const isCvMode = settings.presentationMode === 'cv'
+  const hasVideos = (data.videos || []).some((v) => v.url?.trim())
   const [scrolled, setScrolled] = React.useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = React.useState(false)
 
@@ -48,6 +49,11 @@ export const Navbar: React.FC = () => {
               <a href="#experiencia-laboral" className="text-xs uppercase tracking-widest font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                 Experiencia
               </a>
+              {hasVideos && (
+                <a href="#videos" className="text-xs uppercase tracking-widest font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                  Videos
+                </a>
+              )}
               <a href="#trabajos" className="text-xs uppercase tracking-widest font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                 Campañas &amp; Casos
               </a>
@@ -63,6 +69,11 @@ export const Navbar: React.FC = () => {
             </>
           ) : (
             <>
+              {hasVideos && (
+                <a href="#videos" className="text-xs uppercase tracking-widest font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+                  Videos
+                </a>
+              )}
               <a href="#trabajos" className="text-xs uppercase tracking-widest font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
                 Casos de Éxito
               </a>
@@ -113,6 +124,11 @@ export const Navbar: React.FC = () => {
                 <a href="#experiencia-laboral" onClick={() => setMobileMenuOpen(false)} className="text-sm uppercase tracking-wider font-medium text-[var(--text-secondary)] py-2 border-b border-[var(--border-color)]">
                   Experiencia Laboral
                 </a>
+                {hasVideos && (
+                  <a href="#videos" onClick={() => setMobileMenuOpen(false)} className="text-sm uppercase tracking-wider font-medium text-[var(--text-secondary)] py-2 border-b border-[var(--border-color)]">
+                    Videos
+                  </a>
+                )}
                 <a href="#trabajos" onClick={() => setMobileMenuOpen(false)} className="text-sm uppercase tracking-wider font-medium text-[var(--text-secondary)] py-2 border-b border-[var(--border-color)]">
                   Campañas &amp; Casos
                 </a>
@@ -128,6 +144,11 @@ export const Navbar: React.FC = () => {
               </>
             ) : (
               <>
+                {hasVideos && (
+                  <a href="#videos" onClick={() => setMobileMenuOpen(false)} className="text-sm uppercase tracking-wider font-medium text-[var(--text-secondary)] py-2 border-b border-[var(--border-color)]">
+                    Videos
+                  </a>
+                )}
                 <a href="#trabajos" onClick={() => setMobileMenuOpen(false)} className="text-sm uppercase tracking-wider font-medium text-[var(--text-secondary)] py-2 border-b border-[var(--border-color)]">
                   Casos de Éxito
                 </a>

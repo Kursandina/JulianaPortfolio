@@ -67,6 +67,17 @@ export interface ProjectItem {
   featured: boolean
 }
 
+export interface VideoItem {
+  id: string
+  title: string
+  url: string
+  originalUrl?: string
+  coverImage?: string
+  description?: string
+  role?: string
+  result?: string
+}
+
 export interface ServiceItem {
   id: string
   title: string
@@ -135,6 +146,7 @@ export interface PortfolioData {
   profile: ProfileData
   metrics: MetricItem[]
   projects: ProjectItem[]
+  videos?: VideoItem[]
   services: ServiceItem[]
   tools: ToolItem[]
   education: EducationItem[]

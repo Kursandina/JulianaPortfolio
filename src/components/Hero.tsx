@@ -31,7 +31,7 @@ export const Hero: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
           
           {/* Left Column: Strategic Pitch & Headlines */}
-          <div className="lg:col-span-7 flex flex-col items-start z-10">
+          <div className="lg:col-span-7 min-w-0 flex flex-col items-start z-10">
             
             {/* Tagline Badge */}
             <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-[var(--border-color)] bg-[var(--bg-surface)]/60 text-xs font-semibold tracking-wider uppercase mb-6 backdrop-blur-sm">
@@ -51,7 +51,7 @@ export const Hero: React.FC = () => {
             )}
 
             {/* Main Headline */}
-            <h1 className="font-display font-extrabold text-5xl sm:text-6xl md:text-7xl xl:text-8xl tracking-tight leading-[0.95] uppercase mb-8 text-[var(--text-primary)]">
+            <h1 className="font-display font-extrabold text-[clamp(1.9rem,8.2vw,3rem)] sm:text-6xl md:text-7xl xl:text-8xl break-words tracking-tight leading-[0.95] uppercase mb-8 text-[var(--text-primary)]">
               {profile.headline.split('&').map((part, index) => (
                 <span key={index} className="block">
                   {index > 0 ? (
@@ -116,6 +116,12 @@ export const Hero: React.FC = () => {
                   </button>
                 </>
               )}
+              <a
+                href="/cv"
+                className="inline-flex items-center justify-center gap-2 px-6 py-4 rounded-full text-xs font-bold uppercase tracking-wider underline underline-offset-4 text-[var(--text-primary)] hover:text-[var(--accent)]"
+              >
+                Descargar CV
+              </a>
             </div>
           </div>
 

@@ -4,7 +4,7 @@ import { Award, Target, TrendingUp, Users } from 'lucide-react'
 
 export const MetricsGrid: React.FC = () => {
   const { data } = usePortfolio()
-  const { metrics } = data
+  const metrics = data.metrics.filter((m) => m.value?.trim())
 
   const icons = [
     <Award className="w-5 h-5 text-[var(--accent)]" />,

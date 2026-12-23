@@ -11,6 +11,7 @@ import {
   PresentationMode,
   ProfileData,
   MetricItem,
+  VideoItem,
   ProcessItem,
   FirebaseConfig,
   FirebaseSyncStatus,
@@ -31,6 +32,7 @@ interface PortfolioContextType {
   data: PortfolioData
   updateProfile: (profile: ProfileData) => void
   updateMetrics: (metrics: MetricItem[]) => void
+  updateVideos: (videos: VideoItem[]) => void
   addProject: (project: ProjectItem) => void
   updateProject: (project: ProjectItem) => void
   deleteProject: (id: string) => void
@@ -283,6 +285,10 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
     setData((prev) => ({ ...prev, metrics }))
   }
 
+  const updateVideos = (videos: VideoItem[]) => {
+    setData((prev) => ({ ...prev, videos }))
+  }
+
   const addProject = (project: ProjectItem) => {
     setData((prev) => ({ ...prev, projects: [project, ...prev.projects] }))
   }
@@ -504,6 +510,7 @@ export const PortfolioProvider: React.FC<{ children: React.ReactNode }> = ({ chi
         data,
         updateProfile,
         updateMetrics,
+        updateVideos,
         addProject,
         updateProject,
         deleteProject,

@@ -181,3 +181,15 @@
     page-break-inside: avoid !important;
   }
 }
+
+/* Celular: los títulos largos no deben ensanchar la página */
+@media (max-width: 639px) {
+  main h2.font-display {
+    font-size: clamp(1.5rem, 7.5vw, 2.25rem) !important;
+    line-height: 1.1 !important;
+    overflow-wrap: anywhere;
+  }
+  main .grid > * {
+    min-width: 0;
+  }
+}

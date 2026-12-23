@@ -71,10 +71,12 @@ export const ProjectModal: React.FC = () => {
                 {selectedProject.title}
               </h2>
             </div>
+            {selectedProject.highlightMetric?.trim() && (
             <div className="px-4 py-2 rounded-xl bg-black/75 backdrop-blur-md border border-white/20 text-emerald-400 font-mono font-bold text-sm flex items-center gap-2">
               <TrendingUp className="w-4 h-4" />
               <span>{selectedProject.highlightMetric}</span>
             </div>
+            )}
           </div>
         </div>
 

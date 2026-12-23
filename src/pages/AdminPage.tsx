@@ -4,7 +4,7 @@ import { useNavigate } from 'react-router-dom'
 import {
   Key, User, TrendingUp, Briefcase, Sparkles, Wrench,
   GraduationCap, MessageSquare, Settings, Plus, Trash2, Edit3, Save,
-  Download, Upload, RotateCcw, Check, ArrowLeft, LayoutDashboard,
+  Download, Upload, RotateCcw, Check, ArrowLeft, LayoutDashboard, Clapperboard,
   Palette, ShieldCheck, Eye, LogOut, Flame, Target, MessageSquareHeart,
   Workflow, BarChart3, Megaphone, Compass, FileText, Globe, Building2,
   Calendar, MapPin, Database, Cloud, RefreshCw, AlertCircle, CheckCircle2,
@@ -22,6 +22,9 @@ import {
   PresentationMode
 } from '../types/portfolio'
 import { CVModal } from '../components/CVModal'
+
+import { VideosManager } from '../components/admin/VideosManager'
+import { compressImage } from '../utils/image'
 
 export const AdminPage: React.FC = () => {
   const {
@@ -72,7 +75,7 @@ export const AdminPage: React.FC = () => {
 
   // Active Tab
   const [activeTab, setActiveTab] = useState<
-    'dashboard' | 'inbox' | 'experience' | 'projects' | 'services' | 'tools' | 'education' | 'profile' | 'metrics' | 'process' | 'testimonials' | 'settings'
+    'dashboard' | 'inbox' | 'experience' | 'projects' | 'videos' | 'services' | 'tools' | 'education' | 'profile' | 'metrics' | 'process' | 'testimonials' | 'settings'
   >('dashboard')
   const [messageFilter, setMessageFilter] = useState<'all' | 'unread' | 'read'>('all')
 
@@ -138,15 +141,20 @@ export const AdminPage: React.FC = () => {
   // Image / PDF upload helper
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>, callback: (url: string) => void) => {
     const file = e.target.files?.[0]
-    if (file) {
-      const reader = new FileReader()
-      reader.onload = () => {
-        if (typeof reader.result === 'string') {
-          callback(reader.result)
-        }
-      }
-      reader.readAsDataURL(file)
+    if (!file) return
+    if (file.type.startsWith('image/')) {
+      compressImage(file).then(callback).catch((err) => alert(err.message))
+      return
     }
+    if (file.size > 300 * 1024) {
+      alert('El archivo pesa más de 300 KB y no cabe en la nube. Comprímelo o usa un enlace.')
+      return
+    }
+    const reader = new FileReader()
+    reader.onload = () => {
+      if (typeof reader.result === 'string') callback(reader.result)
+    }
+    reader.readAsDataURL(file)
   }
 
   // File import for JSON backup
@@ -254,6 +262,7 @@ export const AdminPage: React.FC = () => {
     },
     { id: 'experience', label: 'Experiencia Laboral', icon: <Building2 className="w-4 h-4" /> },
     { id: 'projects', label: 'Campañas & Trabajos', icon: <Briefcase className="w-4 h-4" /> },
+    { id: 'videos', label: 'Videos de Redes', icon: <Clapperboard className="w-4 h-4" /> },
     { id: 'services', label: 'Competencias / Servicios', icon: <Sparkles className="w-4 h-4" /> },
     { id: 'tools', label: 'Herramientas / Stack', icon: <Wrench className="w-4 h-4" /> },
     { id: 'education', label: 'Estudios & Certs', icon: <GraduationCap className="w-4 h-4" /> },
@@ -1095,6 +1104,8 @@ export const AdminPage: React.FC = () => {
           
 
           {/* ═══ PROJECTS TAB (CRUD) ═══ */}
+          {activeTab === 'videos' && <VideosManager />}
+
           {activeTab === 'projects' && (
             <div>
               <div className="flex items-center justify-between mb-6">

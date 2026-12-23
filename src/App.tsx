@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { lazy, Suspense, useEffect } from 'react'
 import { BrowserRouter, Routes, Route, useNavigate } from 'react-router-dom'
 import { PortfolioProvider } from './context/PortfolioContext'
 import { Navbar } from './components/Navbar'
@@ -14,8 +14,12 @@ import { ContactCTA } from './components/ContactCTA'
 import { Footer } from './components/Footer'
 import { ProjectModal } from './components/ProjectModal'
 import { ContactModal } from './components/ContactModal'
-import { AdminPage } from './pages/AdminPage'
-import { CVPage } from './pages/CVPage'
+import { VideoShowcase } from './components/VideoShowcase'
+import { WhatsAppButton } from './components/WhatsAppButton'
+
+// El panel y el generador de PDF solo se descargan cuando se usan
+const AdminPage = lazy(() => import('./pages/AdminPage').then((m) => ({ default: m.AdminPage })))
+const CVPage = lazy(() => import('./pages/CVPage').then((m) => ({ default: m.CVPage })))
 
 function PortfolioPublic() {
   const navigate = useNavigate()
@@ -43,8 +47,9 @@ function PortfolioPublic() {
       <main>
         <Hero />
         <MetricsGrid />
-        <WorkExperience />
+        <VideoShowcase />
         <FeaturedProjects />
+        <WorkExperience />
         <Capabilities />
         <ToolsAndEducation />
         <ProcessSection />
@@ -58,6 +63,7 @@ function PortfolioPublic() {
       {/* Public Modals */}
       <ProjectModal />
       <ContactModal />
+      <WhatsAppButton />
     </div>
   )
 }
@@ -66,11 +72,13 @@ export default function App() {
   return (
     <BrowserRouter>
       <PortfolioProvider>
+        <Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<PortfolioPublic />} />
           <Route path="/admin" element={<AdminPage />} />
           <Route path="/cv" element={<CVPage />} />
         </Routes>
+        </Suspense>
       </PortfolioProvider>
     </BrowserRouter>
   )

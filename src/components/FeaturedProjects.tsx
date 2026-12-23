@@ -14,6 +14,8 @@ export const FeaturedProjects: React.FC = () => {
     (p) => p && (p.title?.trim() || p.client?.trim())
   )
 
+  const usedCategories = categories.filter((c) => c === 'Todos' || validProjects.some((p) => p.category === c))
+
   const filteredProjects = activeCategory === 'Todos'
     ? validProjects
     : validProjects.filter(p => p.category === activeCategory)
@@ -41,7 +43,7 @@ export const FeaturedProjects: React.FC = () => {
         {/* Category Filters */}
         <div className="flex items-center gap-2 overflow-x-auto pb-4 mb-12 scrollbar-none">
           <Filter className="w-4 h-4 text-[var(--text-muted)] mr-1 shrink-0" />
-          {categories.map((cat) => (
+          {usedCategories.map((cat) => (
             <button
               key={cat}
               onClick={() => setActiveCategory(cat)}
@@ -77,9 +79,11 @@ export const FeaturedProjects: React.FC = () => {
                 <div className="absolute inset-0 bg-gradient-to-t from-[var(--bg-main)]/90 via-black/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
 
                 {/* Highlight Metric Pill */}
+                {project.highlightMetric?.trim() && (
                 <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full glass-panel border border-[var(--border-color)] text-xs font-mono font-bold text-white shadow-lg bg-black/60 backdrop-blur-md">
                   {project.highlightMetric}
                 </div>
+                )}
 
                 {/* Year Pill */}
                 <div className="absolute top-4 right-4 px-3 py-1 rounded-full text-[10px] font-mono uppercase bg-black/40 text-neutral-300 backdrop-blur-md border border-white/10">
