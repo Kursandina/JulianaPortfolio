@@ -1,40 +1,4 @@
-import { PortfolioData, VideoItem } from '../types/portfolio'
-
-export const SAMPLE_VIDEOS: VideoItem[] = [
-  {
-    id: 'vid-sample-1',
-    title: 'Campaña Viral UGC & Storytelling de Producto',
-    client: 'Aura Botanics',
-    platform: 'tiktok',
-    url: 'https://www.tiktok.com/@tiktok/video/7106594312292453675',
-    category: 'TikTok Viral / UGC',
-    metricHighlight: '+1.4M Vistas Orgánicas',
-    description: 'Dirección creativa, guion con gancho en los primeros 2 segundos y edición dinámica orientada a retención y conversión.',
-    aspectRatio: 'vertical'
-  },
-  {
-    id: 'vid-sample-2',
-    title: 'Reels de Lanzamiento Colección Cápsula',
-    client: 'Grupo Vía Retail',
-    platform: 'instagram',
-    url: 'https://www.instagram.com/reel/C8x12345678/',
-    category: 'Instagram Reels',
-    metricHighlight: '4.6% Engagement Rate',
-    description: 'Producción vertical con transiciones rápidas y llamado a la acción directo a tienda en línea.',
-    aspectRatio: 'vertical'
-  },
-  {
-    id: 'vid-sample-3',
-    title: 'Spot Comercial & Video Ads de Performance',
-    client: 'Niva Financial',
-    platform: 'youtube',
-    url: 'https://www.youtube.com/watch?v=aqz-KE-bpKQ',
-    category: 'YouTube Ads / Spot',
-    metricHighlight: 'ROAS 4.8x en Pauta',
-    description: 'Pieza audiovisual principal para campañas de adquisición en YouTube In-Stream y remarketing.',
-    aspectRatio: 'horizontal'
-  }
-]
+import { PortfolioData } from '../types/portfolio'
 
 export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
   profile: {
@@ -410,10 +374,8 @@ export const INITIAL_PORTFOLIO_DATA: PortfolioData = {
     theme: "obsidian",
     adminPin: "juliana2025",
     siteTitle: "Juliana Rincón — Mercadeo & Publicidad Estratégica",
-    presentationMode: "cv",
-    showVideosSection: true
+    presentationMode: "cv"
   },
-  videos: [],
   messages: [
     {
       id: "msg-welcome",
